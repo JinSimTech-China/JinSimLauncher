@@ -138,21 +138,9 @@ class VersionSettingPage(
         })
     }
 
-    /** 安装插件的下载来源选择（Github / 网盘） */
+    /** 安装插件：只走 GitHub，去掉网盘来源 */
     private fun installDialog(githubUrl: String, netdiskUrl: String) {
-        showItemSelectionDialog(
-            context,
-            context.getString(R.string.message_install_plugin),
-            listOf("Github", context.getString(R.string.settings_download_netdisk))
-        ) { pos, _ ->
-            openLink(
-                context, when (pos) {
-                    0 -> githubUrl
-                    1 -> netdiskUrl
-                    else -> return@showItemSelectionDialog
-                }
-            )
-        }
+        openLink(context, githubUrl)
     }
 
 

@@ -190,6 +190,7 @@ class AboutPage(context: Context?, id: Int) : FCLPage(context, id, R.layout.page
             LinkItem(R.string.about_launcher, "https://jsl-mc.cc.cd"),
             LinkItem(R.string.about_developer, "https://github.com/JinSimTech-China"),
             LinkItem(R.string.community_qq, "https://qm.qq.com/q/h3z0hSY6mQ"),
+            LinkItem(R.string.about_sponsor, "https://jsl.xo.je/tip"),
             LinkItem(R.string.about_source, "https://github.com/JinSimTech-China/JinSimLauncher"),
             LinkItem(R.string.legal_eula, null, LegalAgreement.Document.EULA),
             LinkItem(R.string.legal_privacy, null, LegalAgreement.Document.PRIVACY_POLICY)

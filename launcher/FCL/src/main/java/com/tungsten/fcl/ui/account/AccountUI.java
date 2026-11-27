@@ -121,13 +121,18 @@ public class AccountUI extends FCLCommonUI implements View.OnClickListener {
                 .show();
     }
 
+    /** 内置的 JinSim 外置登录服务端（本家账号体系） */
+    private static final String JSL_AUTH_SERVER = "https://jsl-api.cc.cd/api/yggdrasil";
+
     private void askServerUrl() {
         EditText input = new EditText(getContext());
         input.setHint("https://example.com/api/yggdrasil");
+        input.setText(JSL_AUTH_SERVER);
+        input.setSelection(input.getText().length());
         input.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
         new AlertDialog.Builder(getContext())
-                .setTitle("皮肤站地址")
-                .setMessage("填 authlib-injector 的 API 地址")
+                .setTitle("外置登录站点")
+                .setMessage("默认已填好 JinSim 官方站点，直接用 JinSim 账号登录；换别的皮肤站就改成它的 API 地址")
                 .setView(input)
                 .setPositiveButton("下一步", (d, w) -> {
                     String url = input.getText().toString().trim();

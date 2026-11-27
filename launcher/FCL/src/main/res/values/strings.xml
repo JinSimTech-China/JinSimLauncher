@@ -1717,4 +1717,12 @@
     <string name="quark_promo_start">Start Game</string>
     <string name="account_methods_jinsim">Login JinSim Account</string>
     <string name="account_methods_jinsim_msa">Microsoft (JinSim)</string>
+    <string name="control_share_keymap">Copy keymap code</string>
+    <string name="control_keymap_copied">Keymap code copied to clipboard</string>
+    <string name="control_import_choose">Choose import method</string>
+    <string name="control_import_file">Layout file</string>
+    <string name="control_import_code">Paste keymap code</string>
+    <string name="control_keymap_none">No keymap code in clipboard</string>
+    <string name="control_keymap_invalid">Invalid or corrupted keymap code</string>
+    <string name="control_keymap_imported">Keymap imported</string>
 </resources>

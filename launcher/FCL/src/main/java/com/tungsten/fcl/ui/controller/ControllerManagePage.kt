@@ -1,5 +1,7 @@
 package com.tungsten.fcl.ui.controller
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -7,6 +9,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.google.gson.GsonBuilder
+import com.jinsim.control.KeyMapCode
 import com.mio.util.LayoutConverter
 import com.mio.util.showErrorDialog
 import com.mio.util.showItemSelectionDialog
@@ -204,6 +207,50 @@ class ControllerManagePage(context: Context, id: Int) :
     private class Zl2ConvertFailedException(val error: String) : Exception(error)
 
     private fun importController() {
+        showItemSelectionDialog(
+            context,
+            context.getString(R.string.control_import_choose),
+            listOf(
+                context.getString(R.string.control_import_file),
+                context.getString(R.string.control_import_code)
+            )
+        ) { pos, _ ->
+            when (pos) {
+                0 -> importFromFile()
+                1 -> importFromCode()
+            }
+        }
+    }
+
+    /** 从剪贴板里的键位码导入整套布局 */
+    private fun importFromCode() {
+        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val text = cm.primaryClip?.takeIf { it.itemCount > 0 }
+            ?.getItemAt(0)?.coerceToText(context)?.toString()
+        if (text == null || !KeyMapCode.looksLikeCode(text)) {
+            Toast.makeText(context, context.getString(R.string.control_keymap_none), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val dialog = ProgressDialog(context)
+        Task.supplyAsync { KeyMapCode.decode(text) }.thenAcceptAsync(
+            Schedulers.androidUIThread(),
+            ExceptionalConsumer { controller ->
+                controller.saveToDiskSync()
+                addController(controller)
+                Toast.makeText(context, context.getString(R.string.control_keymap_imported), Toast.LENGTH_SHORT).show()
+            }
+        ).whenComplete(Schedulers.androidUIThread()) { exception ->
+            dialog.dismiss()
+            if (exception != null) {
+                showErrorDialog(
+                    context,
+                    context.getString(R.string.control_keymap_invalid) + "\n" + (exception.message ?: "")
+                )
+            }
+        }.start()
+    }
+
+    private fun importFromFile() {
         MainActivity.getInstance().fileLauncher.launchSingleSelection(
             null,
             arrayListOf(".json")
@@ -282,7 +329,8 @@ class ControllerManagePage(context: Context, id: Int) :
             context.getString(R.string.control_share_choose),
             listOf(
                 context.getString(R.string.control_share_direct),
-                context.getString(R.string.control_share_zl2)
+                context.getString(R.string.control_share_zl2),
+                context.getString(R.string.control_share_keymap)
             ),
             true
         ) { _: Int, selected: String ->
@@ -290,8 +338,19 @@ class ControllerManagePage(context: Context, id: Int) :
                 shareDirect()
             } else if (selected == context.getString(R.string.control_share_zl2)) {
                 shareAsZl2()
+            } else if (selected == context.getString(R.string.control_share_keymap)) {
+                copyKeyMapCode()
             }
         }
+    }
+
+    /** 把当前布局导出成一段键位码放进剪贴板 */
+    private fun copyKeyMapCode() {
+        val controller = selectedController ?: return
+        val code = KeyMapCode.encode(controller)
+        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        cm.setPrimaryClip(ClipData.newPlainText("JinSim keymap", code))
+        Toast.makeText(context, context.getString(R.string.control_keymap_copied), Toast.LENGTH_SHORT).show()
     }
 
     /** 直接分享原始 FCL 控制布局 JSON 文件 */

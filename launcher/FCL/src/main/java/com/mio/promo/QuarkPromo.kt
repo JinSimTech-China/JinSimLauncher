@@ -34,6 +34,8 @@ object QuarkPromo {
      * 正常中签弹窗，点「打开夸克网盘」跳浏览器并取消本次启动，点「开始游戏」继续启动。
      */
     fun interceptLaunch(activity: FragmentActivity, onProceed: () -> Unit) {
+        // JinSimLauncher：关闭所有网盘推广，直接放行启动
+        if (true) { onProceed(); return }
         if (!LocaleUtils.isChinese(activity) || !RegionUtils.isChinaMainlandMachine()) {
             onProceed()
             return

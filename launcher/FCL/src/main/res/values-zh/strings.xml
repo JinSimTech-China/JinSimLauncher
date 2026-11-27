@@ -1564,4 +1564,12 @@
     <string name="quark_promo_start">开始游戏</string>
     <string name="account_methods_jinsim">登录 JinSim 账号</string>
     <string name="account_methods_jinsim_msa">微软账号</string>
+    <string name="control_share_keymap">复制键位码</string>
+    <string name="control_keymap_copied">键位码已复制到剪贴板</string>
+    <string name="control_import_choose">选择导入方式</string>
+    <string name="control_import_file">布局文件</string>
+    <string name="control_import_code">粘贴键位码</string>
+    <string name="control_keymap_none">剪贴板里没有键位码</string>
+    <string name="control_keymap_invalid">键位码无效或已损坏</string>
+    <string name="control_keymap_imported">键位码已导入</string>
 </resources>
