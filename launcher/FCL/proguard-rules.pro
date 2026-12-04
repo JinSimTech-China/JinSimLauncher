@@ -1,0 +1,17 @@
+# JinSimLauncher 混淆规则：保住反射/JNI 敏感区，只混淆自有业务代码
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
+-keep class com.tungsten.fclcore.** { *; }
+-keep class com.tungsten.fclauncher.** { *; }
+-keep class com.tungsten.fcl.control.** { *; }
+-keep class com.jinsim.** { *; }
+-keep class net.minecraft.** { *; }
+-keep class org.jackhuang.** { *; }
+-keep class org.jetbrains.annotations.** { *; }
+-keep class com.google.gson.** { *; }
+-keep class androidx.** { *; }
+-keep class com.microsoft.playwright.** { *; }
+-keep class * implements java.io.Serializable { *; }
+-keepclassmembers class * { native <methods>; }
+-keepclassmembers enum * { *; }
+-dontwarn **
+-dontoptimize

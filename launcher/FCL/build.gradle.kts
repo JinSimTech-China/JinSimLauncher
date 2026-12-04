@@ -78,8 +78,8 @@ android {
         applicationId = "jsl.hlgo.fun"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1358
-        versionName = "0.1.1-alpha"
+        versionCode = 1359
+        versionName = "0.1.2-alpha"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
@@ -92,11 +92,13 @@ android {
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("FCLKey")
         }
         getByName("debug") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // 用仓库自带的 fcl-debug 签名库，避免依赖未配置的 FCLKey 口令
             signingConfig = signingConfigs.getByName("FCLDebugKey")
         }
